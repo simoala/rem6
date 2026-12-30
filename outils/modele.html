@@ -32,15 +32,20 @@ a{color:inherit}
   background:linear-gradient(#BC633C,#9E4A27);color:#fff;box-shadow:0 8px 22px rgb(29 45 84/.24)}
 .plaque::before{content:"";position:absolute;inset:7px;border:1.5px solid rgb(255 255 255/.8);border-radius:16px;pointer-events:none}
 h1{margin:0;font:800 clamp(34px,4.4vw,50px)/1.05 var(--t)}
-.plaque p{margin:4px 0 0}
-.choix{display:flex;gap:14px}
-.case{padding:7px 14px 11px;border:2.5px solid var(--nuit);border-radius:16px;background:var(--case);color:var(--gris);text-align:center}
-.case b{display:block;font:700 15px/1.3 var(--t)}
-.case p{display:flex;gap:10px;margin:5px 0 0}
-.case a{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:2.5px solid var(--nuit);background:var(--disque);color:var(--nuit);font:800 23px/1 var(--t);text-decoration:none;transition:background .15s}
-.case a:hover{background:#fff}
-.case a[aria-current]{background:var(--nuit);color:#fff;box-shadow:inset 0 0 0 3px #fff}
-.case a:focus-visible{border-radius:50%}
+.plaque p{margin:4px 0 0;text-wrap:balance}
+.choix{padding:12px 17px 18px;border-radius:16px;background:var(--case);color:var(--nuit)}
+.choix p{display:flex;align-items:center;gap:8px;margin:0 0 11px;font:700 17px/1.3 var(--t)}
+.choix svg{width:23px;height:23px;stroke-width:2}
+.groupes,.groupe{display:flex;flex-wrap:wrap;gap:12px}
+.groupes{column-gap:28px}
+/* des touches : en relief si on peut les choisir, enfoncée et cochée pour ce qui est affiché */
+.groupe a{position:relative;display:grid;place-items:center;min-height:46px;padding:3px 15px;border:2px solid var(--nuit);border-radius:12px;background:#fff;box-shadow:0 3px 0 var(--nuit);font:700 16.5px/1.2 var(--t);text-align:center;text-decoration:none;transition:background .15s}
+.groupe a:hover{background:var(--disque)}
+.groupe a:active,.groupe a[aria-current]{transform:translateY(3px);box-shadow:none}
+.groupe a[aria-current]{background:var(--nuit);color:#fff}
+.groupe a[aria-current]::after{content:"";position:absolute;top:-10px;right:-6px;width:23px;height:23px;border:2px solid var(--nuit);border-radius:50%;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m2 6.4 2.8 2.8L10 3.4' fill='none' stroke='%231D2D54' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat}
+.groupe a:focus-visible{border-radius:12px}
 
 .js .semaine:not(.on),html:not(.js) [data-zip]{display:none}
 .tete{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin:26px 6px 0}
@@ -106,12 +111,14 @@ figcaption{display:flex;align-items:center;justify-content:space-between;gap:12p
 .image{max-width:680px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}p.vh{position:fixed;top:0;left:0}
 
+@media(max-width:1100px){.choix{flex:1 0 100%}.groupe,.groupe a{flex:1 1 auto}}
 @media(max-width:1080px){.cols{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr}.fiche:first-child{grid-row:span 2}}
 @media(max-width:760px){
   .page{padding:10px 10px 40px}
-  .plaque{padding:18px 18px 20px;gap:12px;justify-content:center;text-align:center}
+  .plaque{padding:18px 16px 17px;gap:12px;justify-content:center;text-align:center}
   .plaque>div:first-child{flex-basis:100%}
-  .choix{gap:9px}.case{padding:6px 10px 10px}.case p{gap:8px}
+  .choix{padding:11px 10px 15px}.choix p{justify-content:center;gap:6px;font-size:15.5px}.choix svg{width:20px;height:20px}
+  .groupe{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));flex-basis:100%;gap:12px 10px}.groupe a{padding:3px 1px;font-size:15.5px}.groupe a[aria-current]::after{top:-9px;right:-5px;width:20px;height:20px;background-size:11px}
   .tete{margin:22px 4px 0;justify-content:center;text-align:center}.tout{width:100%;justify-content:center}
   .saut{display:flex;flex-wrap:wrap;justify-content:center;gap:0 17px;margin-top:8px}.saut a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:600;text-underline-offset:4px}
   .cols{grid-template-columns:minmax(0,1fr);gap:40px;margin-top:30px}.fiche:first-child{grid-row:auto}
@@ -120,6 +127,7 @@ figcaption{display:flex;align-items:center;justify-content:space-between;gap:12p
   .barre{grid-template-columns:minmax(0,1fr) auto;padding:10px 14px}.barre .act{grid-column:1/-1;grid-row:2}
   .vues{padding:16px 8px 50px}
 }
+@media(max-width:350px){.fiche h3{padding:6px 11px}.fiche h3>span{gap:6px;padding:3px 7px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -127,7 +135,7 @@ figcaption{display:flex;align-items:center;justify-content:space-between;gap:12p
 <div class="page">
 <header class="plaque">
   <div><h1>Période %P%</h1><p>Documents de classe, 3<sup>e</sup> et 4<sup>e</sup> année</p></div>
-  <nav class="choix" aria-label="Choisir le niveau et la semaine">%CHOIX%</nav>
+  <nav class="choix" aria-labelledby="consigne">%CHOIX%</nav>
 </header>
 <main>%CORPS%</main>
 </div>
@@ -152,7 +160,7 @@ figcaption{display:flex;align-items:center;justify-content:space-between;gap:12p
     semaine = i;
     const [, n, s] = i.match(/^n(\d+)-s(\d+)$/);
     secs.forEach(x => x.classList.toggle('on', x.dataset.id === i));
-    $$('.case a').forEach(a => {
+    $$('.groupe a').forEach(a => {
       const la = a.dataset.n || n, ls = a.dataset.s || s;
       a.href = `#n${la}-s${ls}`;
       if (la === n && ls === s) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');

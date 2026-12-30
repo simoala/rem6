@@ -19,6 +19,8 @@ fr = lambda s: s.replace("'", "’").replace(" :", "\u00a0:").replace(" ?", "\u0
 taille = lambda o: (f"{o / 1e6:.1f}".replace(".", ",") if o < 9.95e6 else str(round(o / 1e6))) + "\u00a0Mo"
 ann = lambda n: f"{n}<sup>e</sup> année"
 FLECHE = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0 4-4m-4 4-4-4M4 16.5h12"/></svg>'
+MAIN = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11v-1a2 2 0 0 0-4 0M14 10V9a2 2 0 0 0-4 0v1M10 9.5V4a2 2 0 0 0-4 0v10'
+        'M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>')
 
 G = {}
 for r in D:
@@ -104,9 +106,9 @@ for n in NIV:
 corps = "".join(SECT)
 for n in NIV: corps = corps.replace(f"@@{n}@@", POIDS[n])
 defaut = f"n{NIV[0]}-s{SEM[-1]}"
-disques = lambda L, a: "".join(f'<a href="#{h}" data-{a}="{v}" aria-label="{lab}">{v}</a>' for v, h, lab in L)
-choix = (f'<div class="case"><b>Niveau</b><p>{disques([(n, f"n{n}-s{SEM[-1]}", f"{n}e année") for n in NIV], "n")}</p></div>'
-         f'<div class="case"><b>Semaine</b><p>{disques([(s, f"n{NIV[0]}-s{s}", f"Semaine {s}") for s in SEM], "s")}</p></div>')
+touches = lambda L, a: '<div class="groupe">' + "".join(f'<a href="#{h}" data-{a}="{v}"><span>{lab}</span></a>' for v, h, lab in L) + "</div>"
+choix = (f'<p id="consigne">{MAIN}Choisissez le niveau et la semaine</p><div class="groupes">'
+         + touches([(n, f"n{n}-s{SEM[-1]}", ann(n)) for n in NIV], "n") + touches([(s, f"n{NIV[0]}-s{s}", f"Semaine {s}") for s in SEM], "s") + "</div>")
 page = open(f"{ICI}/modele.html", encoding="utf-8").read()
 donnees = json.dumps({"d": defaut, "v": VOIR, "z": ZIP}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 for a, b in {"%P%": str(P), "%ADRESSE%": ADRESSE, "%CHOIX%": choix, "%CORPS%": corps, "%DONNEES%": donnees}.items(): page = page.replace(a, b)
