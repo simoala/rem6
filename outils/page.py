@@ -34,13 +34,17 @@ def bouton(f, lab):
     return f'<a class="b" href="{e(f[0])}" download="{e(nom)}">{FLECHE}{lab}</a>'
 
 
+# la bande du titre : une couleur par type de document
+TYPE = {"prog": "prog", "cartes": "cartes", "dialogue": "oral", "prise_de_parole": "oral", "ex1": "exo", "ex": "exo", "cahier": "cahier"}
+
+
 def ligne(i, titre, detail, sous, vues, mini, fichiers):
-    """Un document : vignette, titre, boutons."""
+    """Un document : titre sur une bande, vignette, boutons."""
     VOIR[i] = {"t": fr(titre), "s": sous, "p": vues, "f": [[l, f[0]] for l, f in fichiers]}
     pile = " pile" if len(vues) > 1 else ""
     lien = f'href="{e(fichiers[0][1][0])}" data-voir="{i}"'
-    return (f'<article class="doc"><a class="feuille{pile}" {lien} tabindex="-1" aria-hidden="true"><img src="{e(mini[0])}" width="{mini[1]}" height="{mini[2]}" alt="" loading="lazy"></a>'
-            f'<div><h4><a {lien}>{fr(titre)}</a></h4><p>{fr(detail)}</p><p class="act"><a class="b v" {lien} aria-label="Voir : {e(fr(titre))}">Voir</a>{"".join(bouton(f, l) for l, f in fichiers)}</p></div></article>')
+    return (f'<article class="doc {TYPE[i.rsplit("-", 1)[1]]}"><h4><a {lien}>{fr(titre)}</a></h4><a class="feuille{pile}" {lien} tabindex="-1" aria-hidden="true"><img src="{e(mini[0])}" width="{mini[1]}" height="{mini[2]}" alt="" loading="lazy"></a>'
+            f'<div><p>{fr(detail)}</p><p class="act"><a class="b v" {lien} aria-label="Voir : {e(fr(titre))}">Voir</a>{"".join(bouton(f, l) for l, f in fichiers)}</p></div></article>')
 
 
 def nom_image(t):
@@ -81,7 +85,7 @@ def matiere(n, s, m):
         ZIP[i] = [f"Corrections_{ {'fr': 'Francais', 'ma': 'Maths', 'es': 'ES'}[m] }_N{n}_P{P}_S{s}", [x for r in cor for x in zf(r, "")]]
         tu = "".join(f'<li><a href="{e(r["fichiers"][0][0])}" data-voir="{i}" data-page="{k}"><img src="{e(r["mini"][0])}" width="{r["mini"][1]}" height="{r["mini"][2]}" alt="" loading="lazy"><span>{l}</span></a></li>' for k, (r, l) in enumerate(zip(cor, labs)))
         lab = f"Télécharger les {len(cor)} images" if len(cor) > 1 else "Télécharger l’image"
-        out.append(f'<article class="cor"><h4>Corrections des exercices</h4><ul>{tu}</ul><p class="act"><button class="b" type="button" data-zip="{i}">{FLECHE}<span>{lab}</span></button></p></article>'); Z += [x for r in cor for x in zf(r, MAT[m][2] + "/Corrections")]
+        out.append(f'<article class="cor"><h4><a href="{e(cor[0]["fichiers"][0][0])}" data-voir="{i}">Corrections des exercices</a></h4><ul>{tu}</ul><p class="act"><button class="b" type="button" data-zip="{i}">{FLECHE}<span>{lab}</span></button></p></article>'); Z += [x for r in cor for x in zf(r, MAT[m][2] + "/Corrections")]
     assert not g, (n, s, m, list(g))
     return out, Z
 
@@ -94,10 +98,10 @@ for n in NIV:
         for m in MAT:
             docs, z = matiere(n, s, m); zs += z
             ar = f'<span lang="ar" dir="rtl">{MAT[m][1]}</span>' if MAT[m][1] else ""
-            cols.append(f'<section class="fiche" id="n{n}-s{s}-{m}"><h3><span>{MAT[m][0]}{ar}</span></h3>{"".join(docs)}</section>')
+            cols.append(f'<section class="fiche {m}" id="n{n}-s{s}-{m}"><h3><span>{MAT[m][0]}{ar}</span></h3>{"".join(docs)}</section>')
         ZIP[f"n{n}-s{s}"] = [f"Periode{P}_Niveau{n}_Semaine{s}", zs]
         tout += [[u, ("" if "/periode/" in u else f"Semaine {s}/") + d, o] for u, d, o in zs]
-        saut = "".join(f'<a href="#n{n}-s{s}-{m}">{"Maths" if m == "ma" else MAT[m][0]}</a>' for m in MAT)
+        saut = "".join(f'<a class="{m}" href="#n{n}-s{s}-{m}">{"Maths" if m == "ma" else MAT[m][0]}</a>' for m in MAT)
         SECT.append(f'<section class="semaine" id="n{n}-s{s}" data-n="{n}" data-s="{s}"><div class="tete"><h2>{ann(n)}, semaine {s}</h2>'
                     f'<button class="tout" type="button" data-zip="n{n}-s{s}">{FLECHE}<span>Télécharger toute la semaine <small>{taille(sum(x[2] for x in zs))}</small></span></button></div>'
                     f'<nav class="saut" aria-label="Aller à une matière">{saut}</nav><div class="cols">{"".join(cols)}</div>'
