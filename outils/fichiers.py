@@ -64,6 +64,7 @@ def taches(p, site):
         for f in sorted(x.replace("\\", "/") for x in glob.glob(r + "/**/*.*", recursive=True)):
             nom = os.path.basename(f)
             if nom.startswith("~$") or nom.lower() in ("desktop.ini", "thumbs.db"): continue
+            if re.search(rf"^ES_N{n}_Un_exercice_par_lecon_", nom): continue                  # étiquettes d'activité scientifique : pas sur le site
             m = re.search(rf"^(Programme_semaine|Cartes_mentales)_(\w+?)_N{n}_P{p}_(?:S|Semaine)(\d)\.docx$", nom)
             k = re.search(rf"^(Francais|Maths)_N{n}_(Exercices_3-4|Exercices|Un_exercice_par_lecon)_P{p}_S(\d)(_couleur)?\.pdf$", nom)
             c = re.search(rf"^(Francais|Maths|ES)_N{n}_P{p}_S(\d)_(.+)\.png$", nom) if "/Corrections/" in f else None
