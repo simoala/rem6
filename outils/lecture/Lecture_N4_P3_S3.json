@@ -2,7 +2,7 @@
  "niveau": 4, "periode": 3, "semaine": 3,
  "titre": "Qu'est-ce qu'on mangera aujourd'hui ?",
  "sons": [
-  {"graphemes": ["ent"],
+  {"graphemes": ["ent"], "titre": "Les mots en « ent »",
    "syllabes": [],
    "mots": ["Ils mang[ent]", "Elles jou[ent]", "Ils prépar[ent]"]},
   {"graphemes": [],

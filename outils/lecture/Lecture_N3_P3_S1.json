@@ -27,5 +27,18 @@
    "paragraphes": [
     "Dans la classe de Salim, il y a beaucoup de choses. Au mur, il y a un grand tableau blanc et des dessins pleins de couleurs. Le bureau de la maitresse est vert. Dans l'armoire bleue, il y a des livres bien rangés et des cahiers pour travailler.",
     "Sur les tables, les élèves posent leurs affaires. Sous les tables, il y a des cartables de toutes les couleurs. Samir a une trousse pleine de crayons rouges, bleus, verts, des stylos qui brillent et une gomme qui efface tout."]}
- ]
+ ],
+ "avant": {"titre": "Période 2, semaine 5",
+  "sons": [
+   {"graphemes": ["o", "au", "eau"], "mots": ["une g[o]mme", "un bur[eau]", "j[au]ne", "un tabl[eau]"]},
+   {"graphemes": ["oi"], "mots": ["m[oi]", "ard[oi]se", "arm[oi]re", "dev[oi]rs"]},
+   {"graphemes": ["on", "om"], "mots": ["un garç[on]", "une leç[on]", "une p[om]pe", "une b[om]be"]},
+   {"graphemes": ["an", "en"], "mots": ["m[an]ger", "une c[an]tine", "les r[an]gs", "un [en]f[an]t"]},
+   {"graphemes": ["bl", "pl", "cl", "fl", "gl"], "mots": ["du [bl]é", "une [pl]ume", "une [cl]é", "une [fl]ute", "une [gl]ace"]},
+   {"graphemes": ["tr", "cr", "fr", "dr"], "mots": ["une [tr]ousse", "une [cr]avate", "une [fr]ite", "un [dr]apeau"]},
+   {"graphemes": ["er", "et", "ez", "es"], "mots": ["préfér[er]", "bonn[et]", "n[ez]", "aim[ez]", "l[es]", "lac[et]"]},
+   {"graphemes": ["ai", "ei"], "mots": ["font[ai]ne", "m[ai]s", "r[ei]ne", "m[ai]tresse", "n[ei]ge", "l[ai]ne"]}],
+  "phrases": [
+   ["Mon ami Karim a huit ans.", "Nous habitons à Rabat.", "Il est en deuxième année.", "Elle est brune et mince."],
+   ["Il a les yeux bleus.", "Je suis marocain. Je suis grand.", "Yanis est français.", "Vous êtes à l'école Ibn Sina."]]}
 }

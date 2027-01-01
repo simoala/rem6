@@ -46,6 +46,9 @@ def traiter(t):
             pg = doc.new_page(width=595.276, height=841.89); pg.insert_image(pg.rect, stream=b); ims.append(im)
         doc.set_metadata({"title": tige.replace("_", " ")}); pdf = f"{dest}/{tige}.pdf"; doc.save(pdf, garbage=3, deflate=True); fichiers.insert(0, pdf)
         vues, mini = apercus(ims, base, 1240)
+    elif ext == ".ppsx":                                   # diaporama : sa petite image
+        v = Image.open(io.BytesIO(zipfile.ZipFile(src).read("docProps/thumbnail.jpeg"))).convert("RGB").resize((260, 195), Image.LANCZOS)
+        v.save(f"{base}-m.webp", "WEBP", quality=80, method=6); vues, mini = [], [f"{base}-m.webp", 260, 195]
     elif genre[3].endswith(("_pdf", "_mp3")): vues, mini = [], []             # même page que l'image, ou un son : pas d'aperçu
     elif ext == ".pdf":
         ims = []
@@ -70,7 +73,7 @@ def taches(p, site):
             c = re.search(rf"^(Francais|Maths|ES)_N{n}_P{p}_S(\d)_(.+)\.png$", nom) if "/Corrections/" in f else None
             o = re.search(rf"^(Dialogue|Prise_de_parole)_N{n}_P{p}_S(\d)\.(png|pdf)$", nom)
             h = re.search(rf"^Cahier_investigation_ES_N{n}_P{p}\.pdf$", nom)
-            l = re.search(rf"^Lecture_N{n}_P{p}_S(\d)(?:_\w+)?\.(png|pdf|mp3)$", nom)
+            l = re.search(rf"^Lecture_N{n}_P{p}_S(\d)(?:_\w+)?\.(png|pdf|mp3|ppsx)$", nom)
             if m: g, mat, s = m[1], m[2], m[3]
             elif k: g, mat, s = k[2] + (k[4] or ""), k[1], k[3]
             elif c: g, mat, s = "Correction", c[1], c[2]

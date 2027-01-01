@@ -29,5 +29,14 @@
    "paragraphes": [
     "Je m'appelle Lina. J'ai un grand frère qui s'appelle Walid. Il a quatorze ans, et moi, j'ai huit ans. Walid a les cheveux courts et lisses. Il est drôle et sportif. Il est très gentil, mais parfois il est un peu bruyant quand il joue à ses jeux vidéo.",
     "Avec mon grand frère, je fais beaucoup d'activités : on joue au ballon dans la cour, on prépare des sandwichs et on regarde des dessins animés."]}
- ]
+ ],
+ "avant": {"titre": "Période 2, semaine 5",
+  "sons": [
+   {"graphemes": ["s = z"], "mots": ["mu[s]ique", "ro[s]e", "ré[s]ultat", "s'amu[s]e"]},
+   {"graphemes": ["ueil"], "mots": ["acc[ueil]", "rec[ueil]", "c[ueil]lir", "acc[ueil]lir"]},
+   {"graphemes": ["t = s"], "mots": ["atten[t]ion", "opéra[t]ion", "solu[t]ion"]},
+   {"graphemes": ["eil", "eille"], "mots": ["sol[eil]", "appar[eil]", "abe[ille]", "bout[eille]"]}],
+  "phrases": [
+   ["La maitresse nous raconte des histoires.", "Les élèves apprennent les maths.", "Faites attention !", "Ne courez pas trop vite !"],
+   ["Les petits insectes sont dans le jardin.", "Les poussins sortent des œufs.", "Je connais leur histoire.", "Ne faites pas tomber les petits !"]]}
 }

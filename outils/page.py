@@ -19,6 +19,7 @@ fr = lambda s: s.replace("'", "’").replace(" :", "\u00a0:").replace(" ?", "\u0
 taille = lambda o: (f"{o / 1e6:.1f}".replace(".", ",") if o < 9.95e6 else str(round(o / 1e6))) + "\u00a0Mo"
 ann = lambda n: f"{n}<sup>e</sup> année"
 FLECHE = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0 4-4m-4 4-4-4M4 16.5h12"/></svg>'
+ECRAN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19M4 4v11.5h16V4M12 15.5V20M8 20.5l4-3.2 4 3.2M10 7.2v5l4.2-2.5z"/></svg>'
 SON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM15.6 9a4.2 4.2 0 0 1 0 6M18.3 6.3a8 8 0 0 1 0 11.4"/></svg>'
 MAIN = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11v-1a2 2 0 0 0-4 0M14 10V9a2 2 0 0 0-4 0v1M10 9.5V4a2 2 0 0 0-4 0v10'
         'M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>')
@@ -64,6 +65,10 @@ def matiere(n, s, m):
     for r in g.pop("Cartes_mentales", []):
         k = len(r["vues"]) - 1; det = f"Page de garde et {k} séance{'s' if k > 1 else ''}"
         out.append(ligne(cle + "-cartes", "Cartes mentales", det, sous, r["vues"], r["mini"], [("PDF", r["fichiers"][0]), ("Word", r["fichiers"][1])])); Z += zf(r, MAT[m][2])
+    for r in g.pop("Lecture_ppsx", []):                   # tableau de lecture : il se lance dans lecture.html ; le diaporama sert sans Internet
+        f, h = r["fichiers"][0], f"lecture.html#n{n}-s{s}-tableau"; Z += zf(r, MAT[m][2] + "/Lecture")
+        out.append(f'<article class="doc tabl"><h4><a href="{h}">Tableau de lecture</a></h4><a class="feuille" href="{h}" tabindex="-1" aria-hidden="true"><img src="{e(r["mini"][0])}" width="{r["mini"][1]}" height="{r["mini"][2]}" alt="" loading="lazy"></a>'
+                   f'<div><p>À projeter au début de chaque séance, en très grand</p><p class="act"><a class="b v" href="{h}">{ECRAN}Lancer</a>{bouton(f, "PowerPoint")}</p></div></article>')
     if "Lecture_png" in g:                                # feuille à imprimer ; les sons (mp3) se lisent et se téléchargent dans lecture.html
         a, b = sorted(g.pop("Lecture_png"), key=lambda r: r["tige"]), g.pop("Lecture_pdf")[0]; pages = [r["vues"][0] + [t, r["fichiers"][0][0]] for r, t in zip(a, ("Les sons et les mots", "Les phrases"))]
         out.append(ligne(cle + "-lecture", "Lecture : sons, mots, phrases", "2 pages à imprimer, et la voix d'Ariane", sous, pages, a[0]["mini"], [("PDF", b["fichiers"][0])], f'<a class="b" href="lecture.html#n{n}-s{s}">{SON}Écouter</a>'))

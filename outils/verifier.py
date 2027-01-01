@@ -6,7 +6,7 @@ Usage, dans le dossier du site : python outils/verifier.py
 import http.client, os, queue, subprocess, threading, time
 
 TYPES = {".html": "text/html", ".pdf": "application/pdf", ".png": "image/png", ".webp": "image/webp", ".jpg": "image/jpeg", ".woff": "font/woff", ".mp3": "audio/mp3", ".json": "application/json",
-         ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"}
+         ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document", ".ppsx": "application/vnd.openxmlformats-officedocument.presentationml.slideshow"}
 L = subprocess.run(["git", "-c", "core.quotepath=false", "ls-files"], capture_output=True, text=True, encoding="utf-8").stdout.split("\n")
 F = [f for f in L if f.endswith(".html") and "/" not in f or f.startswith("style/") or f[:1] == "p" and f[1:2].isdigit()]
 q = queue.Queue(); [q.put(f) for f in F]; ko, n, t0 = [], [0], time.time()
