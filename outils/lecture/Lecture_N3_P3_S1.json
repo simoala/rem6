@@ -1,0 +1,31 @@
+{
+ "niveau": 3, "periode": 3, "semaine": 1,
+ "titre": "Qu'est-ce qu'il y a dans ta classe ?",
+ "sons": [
+  {"graphemes": ["s = z"],
+   "syllabes": ["i[s]i", "o[s]e", "oi[s]e", "u[s]é", "ai[s]on", "a[s]e", "u[s]i", "ai[s]e"],
+   "mots": ["mai[s]on", "fu[s]ée", "chai[s]e", "oi[s]eau", "ro[s]e", "va[s]e"]},
+  {"graphemes": ["eu", "œu"],
+   "syllabes": ["p[eu]", "j[eu]", "c[œu]", "s[eu]", "d[eu]", "s[œu]", "bl[eu]", "fl[eu]", "n[eu]", "v[eu]"],
+   "mots": ["bl[eu]", "[œu]f", "s[œu]r", "d[eu]x", "chev[eu]", "c[œu]r", "n[eu]f", "h[eu]res"]}
+ ],
+ "mots": [
+  {"titre": "Livret, page 36",
+   "mots": ["troi[s]ième", "ardoi[s]e", "chai[s]e", "cah[ier]", "cr[ay]on", "aff[ai]re", "go[mm]e", "trou[ss]e", "cla[ss]e", "arm[oi]re", "gr[an]d", "bur[eau]", "tabl[eau]", "aim[ent]", "c[ou]leur", "r[an]gée", "m[aî]tresse", "préfèrent"]},
+  {"titre": "Mots-outils",
+   "mots": ["dans", "il y a", "ma", "ta", "sa", "son", "ton", "mon", "un", "de", "beaucoup"]}
+ ],
+ "liaisons": ["Il‿es(t)", "Les‿élève(s)", "Une‿armoire", "Les‿affaire(s)"],
+ "phrases": [
+  {"titre": "En classe",
+   "phrases": ["Dans ma classe, il y a une armoire.", "Sur le bureau, il y a une trousse.", "Les élèves ont des cartables.", "Dans mon cartable, il y a des affaires.", "Dans la classe de Salim, il y a un tableau et une armoire."]},
+  {"titre": "Livret, page 36",
+   "phrases": ["Dans ma cla[ss]e, il y‿a un gr[an]d tabl[eau].", "Ce sont les‿affaires de Sami.", "Sur la table, il y‿a beaucoup de cr[ay]ons de coul[eu]r.", "C'est mon cartable. Il‿est sur la table.", "La classe est bien r[an]gée.", "La maîtr[esse] a un bur[eau] et une arm[oi]re.", "Dans sa tr[ou]sse, il y‿a un cray[on] et une go[mm]e.", "Les‿élèves aim[ent] leur classe."]}
+ ],
+ "textes": [
+  {"titre": "Une classe pleine de couleurs", "source": "Livret, page 37",
+   "paragraphes": [
+    "Dans la classe de Salim, il y a beaucoup de choses. Au mur, il y a un grand tableau blanc et des dessins pleins de couleurs. Le bureau de la maitresse est vert. Dans l'armoire bleue, il y a des livres bien rangés et des cahiers pour travailler.",
+    "Sur les tables, les élèves posent leurs affaires. Sous les tables, il y a des cartables de toutes les couleurs. Samir a une trousse pleine de crayons rouges, bleus, verts, des stylos qui brillent et une gomme qui efface tout."]}
+ ]
+}

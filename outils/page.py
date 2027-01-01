@@ -19,6 +19,7 @@ fr = lambda s: s.replace("'", "’").replace(" :", "\u00a0:").replace(" ?", "\u0
 taille = lambda o: (f"{o / 1e6:.1f}".replace(".", ",") if o < 9.95e6 else str(round(o / 1e6))) + "\u00a0Mo"
 ann = lambda n: f"{n}<sup>e</sup> année"
 FLECHE = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0 4-4m-4 4-4-4M4 16.5h12"/></svg>'
+SON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM15.6 9a4.2 4.2 0 0 1 0 6M18.3 6.3a8 8 0 0 1 0 11.4"/></svg>'
 MAIN = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11v-1a2 2 0 0 0-4 0M14 10V9a2 2 0 0 0-4 0v1M10 9.5V4a2 2 0 0 0-4 0v10'
         'M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>')
 
@@ -35,16 +36,16 @@ def bouton(f, lab):
 
 
 # la bande du titre : une couleur par type de document
-TYPE = {"prog": "prog", "cartes": "cartes", "dialogue": "oral", "prise_de_parole": "oral", "ex1": "exo", "ex": "exo", "cahier": "cahier"}
+TYPE = {"prog": "prog", "cartes": "cartes", "dialogue": "oral", "prise_de_parole": "oral", "ex1": "exo", "ex": "exo", "cahier": "cahier", "lecture": "lec"}
 
 
-def ligne(i, titre, detail, sous, vues, mini, fichiers):
+def ligne(i, titre, detail, sous, vues, mini, fichiers, plus=""):
     """Un document : titre sur une bande, vignette, boutons."""
     VOIR[i] = {"t": fr(titre), "s": sous, "p": vues, "f": [[l, f[0]] for l, f in fichiers]}
     pile = " pile" if len(vues) > 1 else ""
     lien = f'href="{e(fichiers[0][1][0])}" data-voir="{i}"'
     return (f'<article class="doc {TYPE[i.rsplit("-", 1)[1]]}"><h4><a {lien}>{fr(titre)}</a></h4><a class="feuille{pile}" {lien} tabindex="-1" aria-hidden="true"><img src="{e(mini[0])}" width="{mini[1]}" height="{mini[2]}" alt="" loading="lazy"></a>'
-            f'<div><p>{fr(detail)}</p><p class="act"><a class="b v" {lien} aria-label="Voir : {e(fr(titre))}">Voir</a>{"".join(bouton(f, l) for l, f in fichiers)}</p></div></article>')
+            f'<div><p>{fr(detail)}</p><p class="act"><a class="b v" {lien} aria-label="Voir : {e(fr(titre))}">Voir</a>{"".join(bouton(f, l) for l, f in fichiers)}{plus}</p></div></article>')
 
 
 def nom_image(t):
@@ -63,6 +64,10 @@ def matiere(n, s, m):
     for r in g.pop("Cartes_mentales", []):
         k = len(r["vues"]) - 1; det = f"Page de garde et {k} séance{'s' if k > 1 else ''}"
         out.append(ligne(cle + "-cartes", "Cartes mentales", det, sous, r["vues"], r["mini"], [("PDF", r["fichiers"][0]), ("Word", r["fichiers"][1])])); Z += zf(r, MAT[m][2])
+    if "Lecture_png" in g:                                # feuille à imprimer ; les sons (mp3) se lisent et se téléchargent dans lecture.html
+        a, b = sorted(g.pop("Lecture_png"), key=lambda r: r["tige"]), g.pop("Lecture_pdf")[0]; pages = [r["vues"][0] + [t, r["fichiers"][0][0]] for r, t in zip(a, ("Les sons et les mots", "Les phrases"))]
+        out.append(ligne(cle + "-lecture", "Lecture : sons, mots, phrases", "2 pages à imprimer, et la voix d'Ariane", sous, pages, a[0]["mini"], [("PDF", b["fichiers"][0])], f'<a class="b" href="lecture.html#n{n}-s{s}">{SON}Écouter</a>'))
+        for r in a + [b] + g.pop("Lecture_mp3", []): Z += zf(r, MAT[m][2] + "/Lecture")
     for t, lab, num in (("Dialogue", "Dialogue", 4), ("Prise_de_parole", "Prise de parole", 5)):
         if t + "_png" in g:
             a, b = g.pop(t + "_png")[0], g.pop(t + "_pdf")[0]
@@ -119,6 +124,7 @@ for a, b in {"%P%": str(P), "%ADRESSE%": ADRESSE, "%CHOIX%": choix, "%CORPS%": c
 open(f"{SITE}/index.html", "w", encoding="utf-8", newline="\n").write(page)
 
 # contrôle : chaque fichier publié est accessible depuis la page, et chaque lien existe
-pub = {f for r in D for f, _ in r["fichiers"]}; liens = set(re.findall(r'(?:href|src)="([^"#][^"]*)"', corps)); zips = {x[0] for z in ZIP.values() for x in z[1]}
+pub = {f for r in D for f, _ in r["fichiers"]}; L = f"{SITE}/lecture.html"; lecture = open(L, encoding="utf-8").read() if os.path.exists(L) else ""
+liens = {x.split("#")[0] for x in re.findall(r'(?:href|src)="([^"#][^"]*)"', corps + "".join(re.findall(r"<main>.*</main>", lecture, re.S)))} | {x[4] for v in VOIR.values() for x in v["p"] if len(x) > 4}; zips = {x[0] for z in ZIP.values() for x in z[1]}
 manque = [x for x in liens | zips | {p[0] for v in VOIR.values() for p in v["p"]} if not os.path.exists(f"{SITE}/{html.unescape(x)}")]
 print("page", os.path.getsize(f"{SITE}/index.html") // 1000, "Ko ;", len(pub), "fichiers ; pas dans les zips :", pub - zips, "; sans bouton direct :", len(pub - liens), "; liens cassés :", manque[:5], ";", POIDS)

@@ -1,0 +1,30 @@
+{
+ "niveau": 4, "periode": 3, "semaine": 2,
+ "titre": "Où se trouve le potager ?",
+ "sons": [
+  {"graphemes": ["an", "em"],
+   "syllabes": ["pl[an]", "t[em]", "b[an]", "t[en]", "c[an]", "c[am]"],
+   "mots": ["pl[an]ter", "t[em]pête", "b[an]c", "cont[en]t", "vac[an]ces"]}
+ ],
+ "mots": [
+  {"titre": "Livret, page 41",
+   "mots": ["maison", "grands-parents", "dimanche", "journée", "campagne", "ville", "jardin", "terrasse", "fleurs", "potager", "chambres", "salle de bain"]},
+  {"titre": "Mots-outils",
+   "mots": ["dans", "près", "devant", "au-dessous", "sur", "derrière", "à l'intérieur", "à l'extérieur", "il y a", "beaucoup"]}
+ ],
+ "liaisons": [],
+ "phrases": [
+  {"titre": "En classe et livret, page 41",
+   "phrases": ["Nous avons pl[an]té des arbres fruitiers.", "Vous avez passé vos vac[an]ces à la c[am]pagne.", "Nous étions très cont[en]ts.", "Le b[an]c est sous un arbre.", "Ils habitent dans une belle maison.", "Ma grand-mère est très aimable."]}
+ ],
+ "textes": [
+  {"titre": "La maison de mes grands-parents", "source": "Livret, page 42",
+   "parties": [
+    ["Dimanche dernier, nous avons passé la journée chez mes grands-parents.", "Ils habitent dans une maison à la campagne, près de la ville de Fès."],
+    ["Devant la maison, il y a un joli jardin et des arbres fruitiers. Au-dessous des arbres, grand-père a placé un banc. Sur la terrasse, grand-mère a mis des pots de fleurs."],
+    ["Derrière la maison, on trouve un potager où mon grand-père a planté des légumes.", "À l'intérieur, il y a une cour, des chambres et une salle de bain.", "Mon frère et moi, nous avons beaucoup joué à l'extérieur de cette grande maison."]]},
+  {"titre": "", "source": "Petit texte de la séance 6",
+   "paragraphes": [
+    "Pendant les vacances, nous sommes allés chez mon oncle. Il habite à la campagne. Devant la maison, il y a un beau jardin, des arbres fruitiers et des bancs. Mon oncle est très sympa. Le matin, nous avons arrosé les légumes."]}
+ ]
+}

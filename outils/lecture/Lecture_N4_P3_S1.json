@@ -1,0 +1,33 @@
+{
+ "niveau": 4, "periode": 3, "semaine": 1,
+ "titre": "Est-ce que tu as des frères et des sœurs ?",
+ "sons": [
+  {"graphemes": ["œu", "eu"],
+   "syllabes": ["f[eu]", "p[eu]", "b[œu]", "s[œu]", "v[œu]", "b[eu]", "y[eu]", "ci[eu]"],
+   "mots": ["[œu]f", "f[eu]", "b[œu]f", "p[eu]r"]}
+ ],
+ "mots": [
+  {"titre": "Livret, page 36",
+   "mots": ["grand", "long", "lisse", "drôle", "maigre", "gentil", "marron", "mange", "sortons", "gentille", "content", "ensemble"]},
+  {"titre": "Mots-outils",
+   "mots": ["moi", "très", "mais", "car", "peu", "plein", "et", "quand", "un peu", "toujours", "beaucoup"]}
+ ],
+ "liaisons": [],
+ "phrases": [
+  {"titre": "En classe",
+   "phrases": ["Ma s[œu]r prépare une délici[eu]se tartine au b[eu]rre.", "Le f[eu] brûle depuis une h[eu]re.", "Je fais un v[œu] en fermant les y[eu]x."]},
+  {"titre": "Livret, page 36",
+   "phrases": ["Ma grande sœur s'appelle Sara.", "On regarde des dessins animés ensemble.", "On joue et on fait des jus.", "Sara porte des lunettes vertes.", "Vous êtes très aimable."]}
+ ],
+ "textes": [
+  {"titre": "Ma grande sœur", "source": "Livret, page 37",
+   "parties": [
+    ["Je m'appelle Sami. J'ai une grande sœur qui s'appelle Sara. Elle a douze ans, et moi, j'ai sept ans.", "Sara a des cheveux longs et bouclés. Elle est drôle et active. Elle est très jolie, mais elle est maigre car elle mange très peu."],
+    ["Avec ma grande sœur, je fais plein de choses : on joue et on fait des jus et des crêpes délicieuses.", "Quand nous sortons, Sara me tient la main."],
+    ["Elle est gentille, mais parfois, elle est un peu sévère : elle ne me laisse pas toujours faire ce que je veux !", "Mais je l'aime beaucoup et je suis content d'avoir une grande sœur."]]},
+  {"titre": "", "source": "Petit texte de la séance 6",
+   "paragraphes": [
+    "Je m'appelle Lina. J'ai un grand frère qui s'appelle Walid. Il a quatorze ans, et moi, j'ai huit ans. Walid a les cheveux courts et lisses. Il est drôle et sportif. Il est très gentil, mais parfois il est un peu bruyant quand il joue à ses jeux vidéo.",
+    "Avec mon grand frère, je fais beaucoup d'activités : on joue au ballon dans la cour, on prépare des sandwichs et on regarde des dessins animés."]}
+ ]
+}

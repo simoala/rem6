@@ -1,0 +1,31 @@
+{
+ "niveau": 3, "periode": 3, "semaine": 3,
+ "titre": "Qu'est-ce que tu aimes faire à l'école ?",
+ "sons": [
+  {"graphemes": ["gn"],
+   "syllabes": ["[gn]a", "[gn]on", "[gn]é", "[gn]oi", "[gn]er", "[gn]i", "[gn]et", "[gn]e"],
+   "mots": ["pei[gn]e", "champi[gn]on", "a[gn]eau", "monta[gn]e", "bei[gn]et", "mi[gn]on"]},
+  {"graphemes": ["in", "im", "ain", "ein", "aim"],
+   "syllabes": ["p[in]", "t[im]", "t[ein]", "f[aim]", "m[in]", "c[ein]", "r[ain]", "p[ein]"],
+   "mots": ["p[ain]", "pouss[in]", "t[im]bre", "chem[in]", "p[ein]ture", "lap[in]"]}
+ ],
+ "mots": [
+  {"titre": "Livret, page 46",
+   "mots": ["p[ein]tur(e)", "trav[aill]er", "gent[il]", "d[oi]gt", "[ai]me", "m[ai]tress(e)", "[au]tr(es)", "tr[ain]", "rép[on]dre", "c[an]tine"]},
+  {"titre": "Mots-outils",
+   "mots": ["entre", "avant", "ne pas", "bien", "aujourd'hui", "dans", "ou", "beaucoup"]}
+ ],
+ "liaisons": ["est‿en train", "sont‿à la cantine", "vous‿aimez", "les‿élève(s)", "les‿enfant(s)"],
+ "phrases": [
+  {"titre": "En classe",
+   "phrases": ["Lina aime faire de l'écriture.", "Il faut écouter la maitresse.", "Les élèves aiment les jeux.", "Il ne faut pas crier dans la classe."]},
+  {"titre": "Livret, page 46",
+   "phrases": ["Les élèves s[on]t‿à la c[an]tine.", "Karim et sa sœur [ai]ment la lecture.", "À l'école, vous‿[ai]m[ez] l'écriture et les j[eu]x.", "En classe, les élèves éc[ou]tent la m[ai]tr[ess]e.", "Rachid lève le d[oi]gt avant de rép[on]dre.", "Il ne f[au]t pas c[ou]rir dans les c[ou]l[oi]rs.", "Les enfants trav[aill]ent bien à l'école.", "La m[ai]tr[ess]e est‿en tr[ain] de circul[er] entre les r[an]gs."]}
+ ],
+ "textes": [
+  {"titre": "À l'école, on aime travailler", "source": "Livret, page 47",
+   "paragraphes": [
+    "À l'école, Karim aime lire et écrire. Son ami Sami adore dessiner et faire de la peinture. Lina aime chanter avec ses copines, et Nada aime jouer à la récréation. Tous les enfants aiment ce qu'ils font à l'école.",
+    "Aujourd'hui, la maîtresse explique les règles de l'école. Elle dit : « En classe, il faut écouter et lever le doigt pour parler. Il faut bien travailler et être gentil. Il ne faut pas crier. Il ne faut pas courir dans les couloirs ou se disputer. »"]}
+ ]
+}

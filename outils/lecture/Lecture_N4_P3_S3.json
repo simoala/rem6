@@ -1,0 +1,33 @@
+{
+ "niveau": 4, "periode": 3, "semaine": 3,
+ "titre": "Qu'est-ce qu'on mangera aujourd'hui ?",
+ "sons": [
+  {"graphemes": ["ent"],
+   "syllabes": [],
+   "mots": ["Ils mang[ent]", "Elles jou[ent]", "Ils prépar[ent]"]},
+  {"graphemes": [],
+   "syllabes": ["cou", "teau", "pou", "lé", "chou", "tour", "ner", "jeu"],
+   "mots": []}
+ ],
+ "mots": [
+  {"titre": "Livret, page 46",
+   "mots": ["couteau", "poubelle", "légume", "chou", "tourner", "au déjeuner", "au dessert"]},
+  {"titre": "Mots-outils",
+   "mots": ["aujourd'hui", "chez", "pour", "quand", "avant", "après", "beaucoup", "ensuite"]}
+ ],
+ "liaisons": [],
+ "phrases": [
+  {"titre": "En classe et livret, page 46",
+   "phrases": ["Les enfants mettent les plats sur la table.", "Les voisins préparent le couscous.", "Grand-mère découpe la viande avec un couteau.", "On boit du thé et on mange des gâteaux.", "Toute la famille est réunie chez grand-mère.", "Ils ont préparé du couscous.", "Le tagine de poulet est délicieux."]}
+ ],
+ "textes": [
+  {"titre": "Un repas en famille", "source": "Livret, page 47",
+   "parties": [
+    ["Aujourd'hui, toute la famille de Hamza se réunit chez sa grand-mère pour déjeuner ensemble. Sa maman épluche les légumes et sa grand-mère fait cuire la viande. Tout le monde participe à la préparation du repas."],
+    ["Quand le repas est prêt, les enfants mettent tout sur la table : du pain, des salades, un tajine de viande aux légumes et des frites. Au dessert, ils mangent des fruits frais."],
+    ["Grand-mère leur dit : « À table, on se régale… mais on ne jette pas ! »", "Après le repas, ils prennent du thé à la menthe. Ils parlent, rigolent beaucoup et racontent des histoires drôles. Ensuite, ils rangent tout et rentrent chez eux."]]},
+  {"titre": "", "source": "Petit texte de la séance 6",
+   "paragraphes": [
+    "Dimanche, la famille de Lina se réunit chez son oncle pour partager un délicieux déjeuner. Ils savourent des plats variés : du couscous, des légumes bien cuits et des fruits juteux. Au dessert, ils goûtent un gâteau sucré préparé par la tante."]}
+ ]
+}

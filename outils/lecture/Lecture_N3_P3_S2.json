@@ -1,0 +1,31 @@
+{
+ "niveau": 3, "periode": 3, "semaine": 2,
+ "titre": "Où sont les élèves ?",
+ "sons": [
+  {"graphemes": ["qu", "q"],
+   "syllabes": ["[qu]a", "[qu]ou", "[qu]é", "[qu]oi", "[qu]er", "[qu]i", "[qu]et", "[qu]e"],
+   "mots": ["co[q]", "[qu]atre", "pour[qu]oi", "pi[qu]e-ni[qu]e", "cin[q]", "mos[qu]ée"]},
+  {"graphemes": ["ph", "h"],
+   "syllabes": ["[ph]a", "[h]i", "[h]o", "[ph]é", "[h]a", "[ph]o", "[h]on", "[ph]i"],
+   "mots": ["élé[ph]ant", "[h]ôpital", "[ph]armacie", "[h]omme", "[ph]oto", "[h]ibou", "[h]istoire"]}
+ ],
+ "mots": [
+  {"titre": "Livret, page 41",
+   "mots": ["mang[er]", "m[an]g[ent]", "c[an]tine", "r[an]gs", "leç[on]s", "écriv[ent]", "explique", "écout[er]", "cop[ain]s", "en tr[ain]"]},
+  {"titre": "Mots-outils",
+   "mots": ["mon", "bien", "sont", "dans", "en train de", "avec", "me", "beaucoup"]}
+ ],
+ "liaisons": ["Les‿élève(s)", "sont‿en train", "son‿école", "une‿histoire"],
+ "phrases": [
+  {"titre": "En classe",
+   "phrases": ["Les élèves sont en train d'écrire.", "Sami joue avec ses copains.", "Lina et Karim sont dans la cour de récréation.", "La maitresse est en train de lire une histoire.", "Nadia et Mehdi sont en train de courir dans la cour de récréation."]},
+  {"titre": "Livret, page 41",
+   "phrases": ["Les‿élèv(es) m[an]g(ent) leurs repa(s) à la c[an]tin(e).", "Ils sont‿en tr[ain] de m[an]g[er] leurs repa(s).", "Ils sont dans la class(e) en train de lire une histoire.", "Karima et Sami sont‿en tr[ain] d'éc[ou]t[er] leur m[ai]tre[ss](e).", "Les élèves écrivent et la maitresse circul(e) entre les r[an](gs).", "Je joue avec mes cop[ain](s) dans la cour de récréa[t]ion.", "Nada adore son‿écol(e). Elle‿a beaucoup d'amis.", "La maitresse explique bien les leç[on](s)."]}
+ ],
+ "textes": [
+  {"titre": "Des enfants à l'école", "source": "Livret, page 42",
+   "paragraphes": [
+    "À l'école, les élèves sont partout. Dans la bibliothèque, Amine et Salma lisent des livres et parlent doucement. Lina et Sami courent et jouent avec leurs copains dans la cour de récréation.",
+    "Houda est dans la classe. Elle écrit dans son cahier et Samir lève la main pour répondre. Des élèves de la cinquième année sont dans le couloir. Ils regardent les dessins au mur. Sur le terrain de sport, Leïla tape dans le ballon avec ses amis. Nada et Karima mangent à la cantine et rient beaucoup. L'école est joyeuse !"]}
+ ]
+}

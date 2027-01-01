@@ -46,7 +46,7 @@ def traiter(t):
             pg = doc.new_page(width=595.276, height=841.89); pg.insert_image(pg.rect, stream=b); ims.append(im)
         doc.set_metadata({"title": tige.replace("_", " ")}); pdf = f"{dest}/{tige}.pdf"; doc.save(pdf, garbage=3, deflate=True); fichiers.insert(0, pdf)
         vues, mini = apercus(ims, base, 1240)
-    elif genre[3].endswith("_pdf"): vues, mini = [], []                       # même page que l'image : pas d'aperçu
+    elif genre[3].endswith(("_pdf", "_mp3")): vues, mini = [], []             # même page que l'image, ou un son : pas d'aperçu
     elif ext == ".pdf":
         ims = []
         for pg in pymupdf.open(src):
@@ -70,11 +70,13 @@ def taches(p, site):
             c = re.search(rf"^(Francais|Maths|ES)_N{n}_P{p}_S(\d)_(.+)\.png$", nom) if "/Corrections/" in f else None
             o = re.search(rf"^(Dialogue|Prise_de_parole)_N{n}_P{p}_S(\d)\.(png|pdf)$", nom)
             h = re.search(rf"^Cahier_investigation_ES_N{n}_P{p}\.pdf$", nom)
+            l = re.search(rf"^Lecture_N{n}_P{p}_S(\d)(?:_\w+)?\.(png|pdf|mp3)$", nom)
             if m: g, mat, s = m[1], m[2], m[3]
             elif k: g, mat, s = k[2] + (k[4] or ""), k[1], k[3]
             elif c: g, mat, s = "Correction", c[1], c[2]
             elif o: g, mat, s = o[1] + "_" + o[3], "Francais", o[2]
             elif h: g, mat, s = "Cahier", "ES", "0"
+            elif l: g, mat, s = "Lecture_" + l[2], "Francais", l[1]
             else: reste.append(f); continue
             T.append(((n, int(s), MAT[mat], g), f, f"p{p}/n{n}/" + (f"s{s}" if s != "0" else "periode")))
     return T, reste

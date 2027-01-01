@@ -27,6 +27,13 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--nuit);outline-offset:3px;border-radius:6px}
 .page{max-width:1300px;margin:0 auto;padding:16px 20px 56px}
 
+/* menu : deux onglets posés sur le bandeau, celui de la page ouverte a la même couleur que lui */
+.menu{display:flex;gap:9px;padding:0 30px}
+.menu a{display:flex;align-items:center;gap:10px;min-height:52px;padding:2px 26px 0 21px;border-radius:16px 16px 0 0;background:#fff;font:700 19px/1.2 var(--t);text-decoration:none;box-shadow:0 -3px 12px rgb(29 45 84/.13)}
+.menu a svg{width:25px;height:25px;stroke-width:2}
+.menu a[aria-current]{background:#BC633C;color:#fff}
+.menu a:not([aria-current]):hover{background:var(--nuit);color:#fff}
+
 /* bandeau : titre et choix du niveau et de la semaine */
 .plaque{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 30px;padding:20px 34px;border-radius:22px;
   background:linear-gradient(#BC633C,#9E4A27);color:#fff;box-shadow:0 8px 22px rgb(29 45 84/.24)}
@@ -61,7 +68,7 @@ small{font-size:.86em;font-weight:700;opacity:.88;margin-left:4px;white-space:no
 
 /* une couleur par matière, une couleur par type de document (la même dans les trois matières) */
 .fr{--m:#1F66AD}.ma{--m:#7B4397}.es{--m:#277345}
-.prog{--bande:#B5DAF8}.cartes{--bande:#FFCFA6}.oral{--bande:#DCCBF7}.exo{--bande:#FFE28A}.cahier{--bande:#B4E6C4}.cor{--bande:#FFC4C9}
+.prog{--bande:#B5DAF8}.cartes{--bande:#FFCFA6}.oral{--bande:#DCCBF7}.exo{--bande:#FFE28A}.cahier{--bande:#B4E6C4}.lec{--bande:#A9E4DF}.cor{--bande:#FFC4C9}
 
 /* une fiche par matière : bande de ruban, bord en pointillés */
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;align-items:start;margin-top:36px}
@@ -118,6 +125,7 @@ figcaption{display:flex;align-items:center;justify-content:space-between;gap:12p
 @media(max-width:1080px){.cols{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 1fr}.fiche:first-child{grid-row:span 2}}
 @media(max-width:760px){
   .page{padding:10px 10px 40px}
+  .menu{padding:0 20px;gap:8px}.menu a{flex:1;justify-content:center;min-height:50px;padding:2px 6px 0;gap:8px;font-size:17.5px}
   .plaque{padding:18px 16px 17px;gap:12px;justify-content:center;text-align:center}
   .plaque>div:first-child{flex-basis:100%}
   .choix{padding:11px 10px 15px}.choix p{justify-content:center;gap:6px;font-size:15.5px}.choix svg{width:20px;height:20px}
@@ -135,6 +143,7 @@ figcaption{display:flex;align-items:center;justify-content:space-between;gap:12p
 </head>
 <body>
 <div class="page">
+<nav class="menu" aria-label="Menu"><a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.8h8l4.5 4.5v14H6zM14 2.8v4.5h4.5M9.2 12h6M9.2 16h6"/></svg>Documents</a><a href="lecture.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4zM15.6 9a4.2 4.2 0 0 1 0 6M18.3 6.3a8 8 0 0 1 0 11.4"/></svg>Lecture</a></nav>
 <header class="plaque">
   <div><h1>Période %P%</h1><p>Documents de classe, 3<sup>e</sup> et 4<sup>e</sup> année</p></div>
   <nav class="choix" aria-labelledby="consigne">%CHOIX%</nav>
@@ -167,6 +176,7 @@ figcaption{display:flex;align-items:center;justify-content:space-between;gap:12p
       a.href = `#n${la}-s${ls}`;
       if (la === n && ls === s) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
+    $$('.menu a').forEach(a => { a.href = a.getAttribute('href').split('#')[0] + '#' + i; });                  // l'autre page s'ouvre sur la même semaine
     document.title = `${n}e année, semaine ${s} – Période %P%`;
     try { localStorage.setItem('semaine', i); } catch { }
   };
