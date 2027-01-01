@@ -5,7 +5,7 @@ Usage, dans le dossier du site : python outils/verifier.py
 """
 import http.client, os, queue, subprocess, threading, time
 
-TYPES = {".html": "text/html", ".pdf": "application/pdf", ".png": "image/png", ".webp": "image/webp", ".jpg": "image/jpeg", ".woff": "font/woff", ".mp3": "audio/mpeg", ".json": "application/json",
+TYPES = {".html": "text/html", ".pdf": "application/pdf", ".png": "image/png", ".webp": "image/webp", ".jpg": "image/jpeg", ".woff": "font/woff", ".mp3": "audio/mp3", ".json": "application/json",
          ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"}
 L = subprocess.run(["git", "-c", "core.quotepath=false", "ls-files"], capture_output=True, text=True, encoding="utf-8").stdout.split("\n")
 F = [f for f in L if f.endswith(".html") and "/" not in f or f.startswith("style/") or f[:1] == "p" and f[1:2].isdigit()]
